@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Mekanika Teknik – Pertemuan ke-4</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --panel: #0f1628;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --gold: #ffd700;
+    --green: #00ff88;
+    --red: #ff4444;
+    --text: #c8d8f0;
+    --text-dim: #6a8aaa;
+    --glow: 0 0 20px rgba(0,212,255,0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(0,100,200,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(0,180,120,0.05) 0%, transparent 50%),
+      linear-gradient(90deg, transparent 49.5%, rgba(30,58,95,0.15) 49.5%, rgba(30,58,95,0.15) 50.5%, transparent 50.5%),
+      linear-gradient(0deg, transparent 49.5%, rgba(30,58,95,0.15) 49.5%, rgba(30,58,95,0.15) 50.5%, transparent 50.5%);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0f1628 0%, #1a2a4a 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 20px 32px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 4px 30px rgba(0,212,255,0.2);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--accent), #0066cc);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; box-shadow: var(--glow);
+  }
+  .header-title h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--accent); letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0,212,255,0.5);
+  }
+  .header-title p { font-size: 0.8rem; color: var(--text-dim); }
+
+  .container { max-width: 820px; margin: 0 auto; padding: 32px 20px; }
+
+  /* IDENTITY SCREEN */
+  #identityScreen { animation: fadeIn 0.5s ease; }
+  .identity-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .identity-card h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .identity-card .subtitle {
+    text-align: center; color: var(--text-dim);
+    font-size: 0.9rem; margin-bottom: 32px;
+  }
+  .warning-box {
+    background: rgba(255,107,53,0.1);
+    border: 1px solid var(--accent2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.88rem; color: #ffaa80;
+  }
+  .field-group { margin-bottom: 20px; }
+  .field-group label {
+    display: block;
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--accent); letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .field-group input, .field-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .field-group input:focus, .field-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.15);
+  }
+  .field-group input::placeholder { color: var(--text-dim); }
+  .field-group select option { background: #0f1628; }
+
+  .btn-start {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent), #0088cc);
+    color: #000;
+    border: none; border-radius: 10px;
+    padding: 16px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.2rem; font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(0,212,255,0.4);
+  }
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,255,0.5); }
+  .btn-start:active { transform: translateY(0); }
+
+  /* QUIZ SCREEN */
+  #quizScreen { display: none; animation: fadeIn 0.5s ease; }
+  .quiz-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+  }
+  .student-badge {
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+  .student-badge span { color: var(--accent); font-weight: 600; }
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.05);
+    border-radius: 100px;
+    height: 8px; flex: 1; min-width: 120px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+  .q-counter {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem; color: var(--text-dim); white-space: nowrap;
+  }
+  .q-counter span { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+
+  .question-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    transition: border-color 0.3s;
+  }
+  .q-num {
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--accent2); letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .q-text {
+    font-size: 1.05rem; line-height: 1.65;
+    margin-bottom: 24px; color: #dce8f8;
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(30,58,95,0.8);
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.95rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .option-letter {
+    width: 28px; height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700; font-size: 0.9rem;
+    color: var(--text-dim); flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    transform: translateX(4px);
+  }
+  .option-btn:hover:not(:disabled) .option-letter {
+    border-color: var(--accent); color: var(--accent);
+  }
+  .option-btn.selected {
+    border-color: var(--accent);
+    background: rgba(0,212,255,0.12);
+  }
+  .option-btn.selected .option-letter {
+    background: var(--accent); color: #000; border-color: var(--accent);
+  }
+  .option-btn.correct {
+    border-color: var(--green);
+    background: rgba(0,255,136,0.1);
+    color: var(--green);
+  }
+  .option-btn.correct .option-letter {
+    background: var(--green); color: #000; border-color: var(--green);
+  }
+  .option-btn.wrong {
+    border-color: var(--red);
+    background: rgba(255,68,68,0.1);
+    color: var(--red);
+  }
+  .option-btn.wrong .option-letter {
+    background: var(--red); color: #fff; border-color: var(--red);
+  }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .feedback-box.show { display: block; animation: fadeIn 0.3s ease; }
+  .feedback-box.correct { background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.4); color: var(--green); }
+  .feedback-box.wrong { background: rgba(255,68,68,0.08); border: 1px solid rgba(255,68,68,0.4); color: #ff8888; }
+
+  .nav-row {
+    display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;
+  }
+  .btn-nav {
+    background: linear-gradient(135deg, var(--accent), #0088cc);
+    color: #000; border: none; border-radius: 8px;
+    padding: 12px 28px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 3px 15px rgba(0,212,255,0.3);
+    display: none;
+  }
+  .btn-nav:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,212,255,0.4); }
+  .btn-nav.visible { display: inline-block; }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--gold), #cc8800);
+    color: #000;
+    display: none;
+  }
+  .btn-submit.visible { display: inline-block; }
+
+  /* RESULT SCREEN */
+  #resultScreen { display: none; animation: fadeIn 0.6s ease; }
+  .result-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 36px;
+    text-align: center;
+    box-shadow: 0 8px 50px rgba(0,0,0,0.6);
+  }
+  .result-card h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+  .score-circle {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    margin: 28px auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+    border: 4px solid;
+  }
+  .score-circle.grade-a { border-color: var(--green); background: radial-gradient(circle, rgba(0,255,136,0.15) 0%, transparent 70%); box-shadow: 0 0 40px rgba(0,255,136,0.3); }
+  .score-circle.grade-b { border-color: var(--accent); background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%); box-shadow: 0 0 40px rgba(0,212,255,0.3); }
+  .score-circle.grade-c { border-color: var(--gold); background: radial-gradient(circle, rgba(255,215,0,0.15) 0%, transparent 70%); box-shadow: 0 0 40px rgba(255,215,0,0.3); }
+  .score-circle.grade-d { border-color: var(--accent2); background: radial-gradient(circle, rgba(255,107,53,0.15) 0%, transparent 70%); box-shadow: 0 0 40px rgba(255,107,53,0.3); }
+  .score-circle.grade-e { border-color: var(--red); background: radial-gradient(circle, rgba(255,68,68,0.15) 0%, transparent 70%); box-shadow: 0 0 40px rgba(255,68,68,0.3); }
+  .score-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 3rem; font-weight: 700; line-height: 1;
+  }
+  .score-label { font-size: 0.85rem; color: var(--text-dim); margin-top: 4px; }
+
+  .result-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px; margin: 24px 0;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 8px;
+  }
+  .stat-box .val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.8rem; font-weight: 700; line-height: 1;
+  }
+  .stat-box .lbl { font-size: 0.75rem; color: var(--text-dim); margin-top: 4px; }
+  .stat-box.green .val { color: var(--green); }
+  .stat-box.red .val { color: var(--red); }
+  .stat-box.blue .val { color: var(--accent); }
+
+  .student-info-result {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    text-align: left;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .info-row { font-size: 0.88rem; }
+  .info-row .k { color: var(--text-dim); }
+  .info-row .v { color: var(--text); font-weight: 600; }
+
+  .predikat {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    letter-spacing: 2px; margin-bottom: 24px;
+  }
+  .predikat.A { color: var(--green); }
+  .predikat.B { color: var(--accent); }
+  .predikat.C { color: var(--gold); }
+  .predikat.D { color: var(--accent2); }
+  .predikat.E { color: var(--red); }
+
+  .btn-pdf {
+    background: linear-gradient(135deg, var(--accent2), #cc4400);
+    color: #fff; border: none; border-radius: 10px;
+    padding: 14px 32px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 4px 20px rgba(255,107,53,0.4);
+    margin-top: 8px;
+  }
+  .btn-pdf:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,107,53,0.5); }
+
+  /* BLOCKED SCREEN */
+  #blockedScreen {
+    display: none;
+    text-align: center; padding: 60px 20px;
+    animation: fadeIn 0.5s ease;
+  }
+  .blocked-icon { font-size: 5rem; margin-bottom: 20px; }
+  .blocked-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem; color: var(--red);
+    margin-bottom: 12px; letter-spacing: 2px;
+  }
+  .blocked-text { color: var(--text-dim); font-size: 1rem; line-height: 1.7; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* REVIEW TABLE */
+  .review-section { margin-top: 28px; text-align: left; }
+  .review-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--accent); letter-spacing: 1px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border); padding-bottom: 8px;
+  }
+  .review-item {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(30,58,95,0.5);
+    font-size: 0.85rem;
+  }
+  .review-item .rq { color: var(--text-dim); margin-bottom: 4px; }
+  .review-item .ra { font-weight: 600; }
+  .review-item .ra.correct { color: var(--green); }
+  .review-item .ra.wrong { color: var(--red); }
+
+  @media (max-width: 600px) {
+    .result-stats { grid-template-columns: 1fr 1fr 1fr; }
+    .student-info-result { grid-template-columns: 1fr; }
+    .identity-card { padding: 24px; }
+    .question-card { padding: 22px; }
+    .result-card { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">⚙</div>
+  <div class="header-title">
+    <h1>MEKANIKA TEKNIK</h1>
+    <p>Pertemuan ke-4 · Universitas Bina Sarana Informatika</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- IDENTITY SCREEN -->
+  <div id="identityScreen">
+    <div class="identity-card">
+      <h2>📋 DATA PESERTA KUIS</h2>
+      <p class="subtitle">Pertemuan ke-4: Gaya Berat, Normal, Tegangan Tali & Gesekan</p>
+      <div class="warning-box">
+        ⚠️ <span><strong>Perhatian:</strong> Kuis ini hanya dapat dikerjakan <u>1 kali</u> per perangkat. Pastikan data Anda benar sebelum memulai.</span>
+      </div>
+      <div class="field-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="inp_nama" placeholder="Masukkan nama lengkap Anda">
+      </div>
+      <div class="field-group">
+        <label>NIM</label>
+        <input type="text" id="inp_nim" placeholder="Contoh: 12230XXXX">
+      </div>
+      <div class="field-group">
+        <label>Kelas</label>
+        <input type="text" id="inp_kelas" placeholder="Contoh: 12.4A.01">
+      </div>
+      <div class="field-group">
+        <label>Tanggal Kuis</label>
+        <input type="date" id="inp_tanggal">
+      </div>
+      <button class="btn-start" onclick="startQuiz()">🚀 MULAI KUIS SEKARANG</button>
+    </div>
+  </div>
+
+  <!-- BLOCKED SCREEN -->
+  <div id="blockedScreen">
+    <div class="blocked-icon">🔒</div>
+    <div class="blocked-title">KUIS SUDAH DIKERJAKAN</div>
+    <div class="blocked-text">
+      Anda telah mengerjakan kuis ini sebelumnya pada perangkat ini.<br>
+      Kuis hanya dapat dikerjakan <strong>1 kali</strong> per perangkat.<br><br>
+      Hubungi dosen Anda jika ada permasalahan.
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen">
+    <div class="quiz-header">
+      <div class="student-badge">👤 <span id="labelNama">-</span> · <span id="labelNim">-</span></div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar" style="width:0%"></div>
+      </div>
+      <div class="q-counter">Soal <span id="qNum">1</span> / 30</div>
+    </div>
+
+    <div class="question-card" id="questionCard">
+      <div class="q-num" id="qLabel">SOAL 01</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsList"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-nav" id="btnNext" onclick="nextQuestion()">SELANJUTNYA →</button>
+      <button class="btn-nav btn-submit" id="btnSubmit" onclick="submitQuiz()">SELESAI & LIHAT SKOR ✓</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen">
+    <div class="result-card">
+      <h2>🎯 HASIL KUIS</h2>
+      <p style="color:var(--text-dim);font-size:0.9rem;margin-bottom:20px">Mekanika Teknik – Pertemuan ke-4</p>
+
+      <div class="student-info-result" id="studentInfoResult"></div>
+
+      <div class="score-circle" id="scoreCircle">
+        <div class="score-val" id="scoreVal">0</div>
+        <div class="score-label">NILAI</div>
+      </div>
+
+      <div class="predikat" id="predikatEl">–</div>
+
+      <div class="result-stats">
+        <div class="stat-box green">
+          <div class="val" id="statBenar">0</div>
+          <div class="lbl">✅ BENAR</div>
+        </div>
+        <div class="stat-box red">
+          <div class="val" id="statSalah">0</div>
+          <div class="lbl">❌ SALAH</div>
+        </div>
+        <div class="stat-box blue">
+          <div class="val" id="statPct">0%</div>
+          <div class="lbl">📊 AKURASI</div>
+        </div>
+      </div>
+
+      <button class="btn-pdf" onclick="downloadPDF()">📄 UNDUH HASIL (PDF)</button>
+
+      <div class="review-section">
+        <div class="review-title">📝 REKAP JAWABAN</div>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===================== SOAL =====================
+const QUESTIONS = [
+  {
+    q: "Apa definisi gaya dalam mekanika teknik?",
+    opts: ["Tarikan atau dorongan yang menyebabkan perubahan gerak, arah, atau bentuk benda","Kecepatan yang dimiliki benda ketika bergerak","Massa benda dikalikan dengan jarak tempuh","Energi potensial yang tersimpan dalam benda"],
+    ans: 0
+  },
+  {
+    q: "Satuan pengukuran gaya dalam SI adalah ...",
+    opts: ["Kilogram (kg)","Joule (J)","Newton (N)","Pascal (Pa)"],
+    ans: 2
+  },
+  {
+    q: "Manakah yang termasuk kelompok Gaya Medan (Tak Kasat Mata)?",
+    opts: ["Gaya Otot","Gaya Gesek","Gaya Gravitasi","Gaya Pegas"],
+    ans: 2
+  },
+  {
+    q: "Rumus Gaya Berat (W) suatu benda adalah ...",
+    opts: ["W = m · a","W = m · g","W = F / a","W = μ · N"],
+    ans: 1
+  },
+  {
+    q: "Gaya Normal selalu memiliki arah yang ...",
+    opts: ["Sejajar dengan permukaan bidang","Berlawanan dengan arah gerak benda","Tegak lurus dengan bidang sentuh","Vertikal ke bawah"],
+    ans: 2
+  },
+  {
+    q: "Pada bidang datar, nilai Gaya Normal (N) terhadap benda yang diam di atasnya adalah ...",
+    opts: ["N = 0","N = W cos θ","N = W","N = W sin θ"],
+    ans: 2
+  },
+  {
+    q: "Pada bidang miring dengan sudut kemiringan θ, nilai Gaya Normal adalah ...",
+    opts: ["N = W sin θ","N = W","N = W cos θ","N = W tan θ"],
+    ans: 2
+  },
+  {
+    q: "Pada benda yang mengambang di udara, nilai Gaya Normalnya adalah ...",
+    opts: ["N = W","N = 2W","N = W/2","N = 0"],
+    ans: 3
+  },
+  {
+    q: "Komponen berat benda yang menyebabkan benda meluncur di bidang miring adalah ...",
+    opts: ["W cos θ","W tan θ","W sin θ","W / sin θ"],
+    ans: 2
+  },
+  {
+    q: "Rumus dasar Gaya Gesek adalah ...",
+    opts: ["f = m · a","f = m · g","f = μ · N","f = W · cos θ"],
+    ans: 2
+  },
+  {
+    q: "Perbedaan utama antara gesekan statis dan gesekan kinetis adalah ...",
+    opts: ["Gesekan statis terjadi saat benda bergerak; kinetis saat diam","Gesekan statis koefisiennya lebih kecil dari kinetis","Gesekan statis terjadi saat benda diam hingga tepat akan bergerak; kinetis saat benda sudah bergerak relatif","Keduanya memiliki nilai koefisien yang sama"],
+    ans: 2
+  },
+  {
+    q: "Hubungan antara koefisien gesek statis (μs) dan kinetis (μk) adalah ...",
+    opts: ["μs = μk","μs < μk","μs > μk","μs = 2μk"],
+    ans: 2
+  },
+  {
+    q: "Mengapa mendorong meja dari posisi diam membutuhkan tenaga lebih besar daripada mempertahankannya tetap bergerak?",
+    opts: ["Karena massa benda bertambah saat bergerak","Karena μs > μk, sehingga gesekan statis lebih besar dari kinetis","Karena gaya normal berkurang saat benda bergerak","Karena gravitasi bertambah saat benda bergerak"],
+    ans: 1
+  },
+  {
+    q: "Syarat mutlak agar gaya gesek dapat terjadi adalah ...",
+    opts: ["Benda harus bergerak cepat","Harus ada Gaya Normal dan permukaan harus kasar (μ > 0)","Permukaan harus licin (μ = 0)","Massa benda harus besar"],
+    ans: 1
+  },
+  {
+    q: "Pada bidang miring kasar, rumus gaya gesek kinetis (f_k) yang benar adalah ...",
+    opts: ["f_k = μ_k · W","f_k = μ_k · mg sin θ","f_k = μ_k · mg cos θ","f_k = μ_k · g"],
+    ans: 2
+  },
+  {
+    q: "Tegangan tali (T) adalah gaya yang ...",
+    opts: ["Mendorong benda ke depan","Menjaga tali tetap tegang untuk menahan benda","Menyebabkan benda jatuh ke bawah","Bekerja tegak lurus pada permukaan"],
+    ans: 1
+  },
+  {
+    q: "Pada sistem katrol ideal dengan tali yang sama, tegangan tali di setiap titik adalah ...",
+    opts: ["Berbeda-beda tergantung posisi","Sama di seluruh panjang tali (T_A = T_B = T)","Semakin besar mendekati beban","Semakin kecil mendekati katrol"],
+    ans: 1
+  },
+  {
+    q: "Sebuah balok 5 kg di bidang miring 30° dengan g = 10 m/s². Nilai Gaya Normal adalah ... (cos 30° = 0,866)",
+    opts: ["50 N","25 N","43,3 N","28,9 N"],
+    ans: 2
+  },
+  {
+    q: "Menggunakan data soal sebelumnya (m=5kg, θ=30°, g=10 m/s², μ=0,2, N=43,3 N), Gaya Gesek (f) adalah ...",
+    opts: ["5 N","10 N","8,66 N","6,5 N"],
+    ans: 2
+  },
+  {
+    q: "Gaya penarik ke bawah bidang (F_turun = mg sin θ) untuk balok 5 kg, θ=30°, g=10 m/s² adalah ...",
+    opts: ["43,3 N","25 N","8,66 N","15 N"],
+    ans: 1
+  },
+  {
+    q: "Berdasarkan soal balok 5 kg di bidang 30° dengan f=8,66 N dan F_turun=25 N, apakah balok meluncur?",
+    opts: ["Tidak, karena f > F_turun","Ya, karena F_turun > f","Diam, karena F_turun = f","Tidak dapat ditentukan"],
+    ans: 1
+  },
+  {
+    q: "Pada sistem benda bertumpuk dua lapis (m1 di atas m2), nilai Gaya Normal lantai terhadap sistem (N2) adalah ...",
+    opts: ["N2 = m1 · g","N2 = m2 · g","N2 = (m1 + m2) · g","N2 = (m1 - m2) · g"],
+    ans: 2
+  },
+  {
+    q: "Pada sistem katrol Atwood (meja licin, μ=0), percepatan sistem dengan benda A di meja dan benda B menggantung adalah ...",
+    opts: ["a = m_B · g / m_A","a = [m_B / (m_A + m_B)] · g","a = [m_A / (m_A + m_B)] · g","a = g"],
+    ans: 1
+  },
+  {
+    q: "Pada sistem katrol dengan meja kasar (μ_k > 0), percepatan sistem adalah ...",
+    opts: ["a = m_B · g / (m_A + m_B)","a = [(m_B - μ_k · m_A) / (m_A + m_B)] · g","a = [(m_A - μ_k · m_B) / (m_A + m_B)] · g","a = μ_k · g"],
+    ans: 1
+  },
+  {
+    q: "Pada kurva aktivasi gaya gesek, titik kritis (f_s max) merupakan ...",
+    opts: ["Titik di mana benda berhenti bergerak","Batas maksimum gesekan statis sebelum benda mulai bergerak","Nilai gaya gesek kinetis saat benda bergerak konstan","Nilai gaya normal minimum"],
+    ans: 1
+  },
+  {
+    q: "Manakah pernyataan yang BENAR mengenai Gaya Normal?",
+    opts: ["Titik pangkal Gaya Normal selalu di pusat massa benda","Gaya Normal selalu bernilai sama dengan gaya berat","Gaya Normal adalah gaya reaksi permukaan, tegak lurus bidang sentuh","Gaya Normal bekerja searah dengan gravitasi"],
+    ans: 2
+  },
+  {
+    q: "Rumus gaya Lorentz (gaya magnet) pada muatan bergerak adalah ...",
+    opts: ["F = k q1q2/r²","F = q v B sin θ","F = k x","F = m g"],
+    ans: 1
+  },
+  {
+    q: "Pada teknik dekomposisi vektor di bidang miring, komponen berat tegak lurus bidang (W⊥) digunakan untuk menentukan ...",
+    opts: ["Gaya penyebab benda meluncur","Nilai Gaya Normal","Gaya gesek","Percepatan benda"],
+    ans: 1
+  },
+  {
+    q: "Persamaan gerak total benda di bidang miring kasar (∑F = m·a) adalah ...",
+    opts: ["mg cos θ - f_k = m · a","mg sin θ + f_k = m · a","mg sin θ - f_k = m · a","mg - f_k = m · a"],
+    ans: 2
+  },
+  {
+    q: "Ketika melempar spidol ke atas, gaya apa yang bekerja setelah spidol meninggalkan tangan?",
+    opts: ["Hanya gaya otot","Gaya otot dan gravitasi","Hanya gravitasi (dan gesekan udara)","Tidak ada gaya yang bekerja"],
+    ans: 2
+  }
+];
+
+// ===================== STATE =====================
+let currentQ = 0;
+let answers = new Array(30).fill(null);
+let answered = new Array(30).fill(false);
+let studentData = {};
+const STORAGE_KEY = 'bsi_mekteknik_p4_done';
+
+// ===================== INIT =====================
+window.onload = function() {
+  document.getElementById('inp_tanggal').valueAsDate = new Date();
+  if (localStorage.getItem(STORAGE_KEY)) {
+    document.getElementById('identityScreen').style.display = 'none';
+    document.getElementById('blockedScreen').style.display = 'block';
+  }
+};
+
+// ===================== START =====================
+function startQuiz() {
+  const nama = document.getElementById('inp_nama').value.trim();
+  const nim = document.getElementById('inp_nim').value.trim();
+  const kelas = document.getElementById('inp_kelas').value.trim();
+  const tanggal = document.getElementById('inp_tanggal').value;
+
+  if (!nama || !nim || !kelas || !tanggal) {
+    alert('⚠️ Harap lengkapi semua data sebelum memulai kuis!');
+    return;
+  }
+
+  studentData = { nama, nim, kelas, tanggal };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ nama, nim, tanggal: new Date().toISOString() }));
+
+  document.getElementById('identityScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+  document.getElementById('labelNama').textContent = nama;
+  document.getElementById('labelNim').textContent = nim;
+
+  renderQuestion();
+}
+
+// ===================== RENDER =====================
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  document.getElementById('qLabel').textContent = `SOAL ${String(currentQ+1).padStart(2,'0')}`;
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progressBar').style.width = ((currentQ+1)/30*100)+'%';
+
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => selectAnswer(i);
+    if (answered[currentQ]) {
+      btn.disabled = true;
+      if (i === q.ans) btn.className += ' correct';
+      else if (i === answers[currentQ]) btn.className += ' wrong';
+    } else if (answers[currentQ] === i) {
+      btn.classList.add('selected');
+    }
+    list.appendChild(btn);
+  });
+
+  // feedback
+  const fb = document.getElementById('feedbackBox');
+  if (answered[currentQ]) {
+    const isCorrect = answers[currentQ] === q.ans;
+    fb.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
+    fb.textContent = isCorrect
+      ? '✅ Jawaban Anda benar!'
+      : `❌ Jawaban kurang tepat. Jawaban yang benar: ${letters[q.ans]}. ${q.opts[q.ans]}`;
+  } else {
+    fb.className = 'feedback-box';
+    fb.textContent = '';
+  }
+
+  // buttons
+  document.getElementById('btnNext').classList.toggle('visible', answered[currentQ] && currentQ < 29);
+  document.getElementById('btnSubmit').classList.toggle('visible', answered[currentQ] && currentQ === 29);
+}
+
+function selectAnswer(idx) {
+  if (answered[currentQ]) return;
+  answers[currentQ] = idx;
+  answered[currentQ] = true;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentQ < 29) {
+    currentQ++;
+    renderQuestion();
+  }
+}
+
+// ===================== SUBMIT =====================
+function submitQuiz() {
+  let benar = 0;
+  QUESTIONS.forEach((q, i) => { if (answers[i] === q.ans) benar++; });
+  const salah = 30 - benar;
+  const nilai = Math.round((benar / 30) * 100);
+  const pct = nilai + '%';
+
+  let grade, predikat;
+  if (nilai >= 85) { grade = 'A'; predikat = 'A – SANGAT BAIK'; }
+  else if (nilai >= 70) { grade = 'B'; predikat = 'B – BAIK'; }
+  else if (nilai >= 55) { grade = 'C'; predikat = 'C – CUKUP'; }
+  else if (nilai >= 40) { grade = 'D'; predikat = 'D – KURANG'; }
+  else { grade = 'E'; predikat = 'E – SANGAT KURANG'; }
+
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+
+  document.getElementById('scoreVal').textContent = nilai;
+  document.getElementById('scoreCircle').className = 'score-circle grade-' + grade.toLowerCase();
+  document.getElementById('predikatEl').textContent = predikat;
+  document.getElementById('predikatEl').className = 'predikat ' + grade;
+  document.getElementById('statBenar').textContent = benar;
+  document.getElementById('statSalah').textContent = salah;
+  document.getElementById('statPct').textContent = pct;
+
+  const tanggalFormatted = new Date(studentData.tanggal).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+  document.getElementById('studentInfoResult').innerHTML = `
+    <div class="info-row"><span class="k">Nama:</span> <span class="v">${studentData.nama}</span></div>
+    <div class="info-row"><span class="k">NIM:</span> <span class="v">${studentData.nim}</span></div>
+    <div class="info-row"><span class="k">Kelas:</span> <span class="v">${studentData.kelas}</span></div>
+    <div class="info-row"><span class="k">Tanggal:</span> <span class="v">${tanggalFormatted}</span></div>
+  `;
+
+  // review
+  const letters = ['A','B','C','D'];
+  const rl = document.getElementById('reviewList');
+  rl.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const isCorrect = answers[i] === q.ans;
+    const div = document.createElement('div');
+    div.className = 'review-item';
+    div.innerHTML = `
+      <div class="rq">${i+1}. ${q.q}</div>
+      <div class="ra ${isCorrect ? 'correct' : 'wrong'}">
+        ${isCorrect ? '✅' : '❌'} Jawaban Anda: ${answers[i] !== null ? letters[answers[i]] : '–'} · Kunci: ${letters[q.ans]}
+      </div>`;
+    rl.appendChild(div);
+  });
+
+  // store results for PDF
+  window._quizResult = { benar, salah, nilai, grade, predikat };
+}
+
+// ===================== PDF =====================
+function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const W = 210, H = 297;
+  const r = window._quizResult;
+  const s = studentData;
+  const tanggalFormatted = new Date(s.tanggal).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+  const letters = ['A','B','C','D'];
+
+  // Background
+  doc.setFillColor(10, 14, 26);
+  doc.rect(0, 0, W, H, 'F');
+
+  // Header bar
+  doc.setFillColor(15, 22, 40);
+  doc.rect(0, 0, W, 38, 'F');
+  doc.setDrawColor(0, 180, 220);
+  doc.setLineWidth(0.7);
+  doc.line(0, 38, W, 38);
+
+  // Title
+  doc.setTextColor(0, 212, 255);
+  doc.setFontSize(18);
+  doc.setFont('helvetica', 'bold');
+  doc.text('MEKANIKA TEKNIK – PERTEMUAN KE-4', W/2, 16, { align: 'center' });
+  doc.setFontSize(9);
+  doc.setTextColor(100, 140, 170);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Universitas Bina Sarana Informatika  ·  Hasil Kuis Gaya Berat, Normal, Tegangan Tali & Gesekan', W/2, 25, { align: 'center' });
+  doc.text(`Dicetak: ${new Date().toLocaleString('id-ID')}`, W/2, 33, { align: 'center' });
+
+  // Student info box
+  let y = 48;
+  doc.setFillColor(15, 22, 40);
+  doc.setDrawColor(30, 58, 95);
+  doc.setLineWidth(0.4);
+  doc.roundedRect(12, y, W-24, 36, 3, 3, 'FD');
+  doc.setTextColor(0, 212, 255);
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'bold');
+  doc.text('DATA PESERTA', 20, y+8);
+  doc.setLineWidth(0.2);
+  doc.setDrawColor(0, 212, 255);
+  doc.line(20, y+10, 70, y+10);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(100, 140, 170);
+  const col1x = 20, col2x = 65, col3x = 115, col4x = 160;
+  doc.text('Nama', col1x, y+18);
+  doc.text('NIM', col2x, y+18);
+  doc.text('Kelas', col3x, y+18);
+  doc.text('Tanggal', col4x, y+18);
+  doc.setTextColor(200, 216, 240);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  const nama_short = s.nama.length > 18 ? s.nama.substring(0,18)+'...' : s.nama;
+  doc.text(nama_short, col1x, y+27);
+  doc.text(s.nim, col2x, y+27);
+  doc.text(s.kelas, col3x, y+27);
+  doc.text(tanggalFormatted, col4x, y+27);
+
+  // Score section
+  y = 92;
+  // Circle score (simulated with rect)
+  const cx = W/2, cy = y+24;
+  doc.setDrawColor(r.grade==='A'?0:r.grade==='B'?0:r.grade==='C'?200:r.grade==='D'?220:200,
+                   r.grade==='A'?200:r.grade==='B'?180:r.grade==='C'?180:r.grade==='D'?100:50,
+                   r.grade==='A'?100:r.grade==='B'?220:r.grade==='C'?0:r.grade==='D'?0:50);
+  doc.setLineWidth(1.5);
+  doc.circle(cx, cy, 22);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(26);
+  const gradeColors = {A:[0,220,120],B:[0,180,220],C:[220,180,0],D:[220,110,50],E:[220,50,50]};
+  const gc = gradeColors[r.grade];
+  doc.setTextColor(gc[0], gc[1], gc[2]);
+  doc.text(String(r.nilai), cx, cy+5, { align: 'center' });
+
+  doc.setFontSize(8);
+  doc.setTextColor(100, 140, 170);
+  doc.setFont('helvetica', 'normal');
+  doc.text('NILAI', cx, cy+13, { align: 'center' });
+
+  // Predikat
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(13);
+  doc.setTextColor(gc[0], gc[1], gc[2]);
+  doc.text(r.predikat, cx, cy+30, { align: 'center' });
+
+  // Stats boxes
+  y = cy + 40;
+  const boxes = [
+    { label: 'BENAR', val: String(r.benar), color: [0, 220, 120] },
+    { label: 'SALAH', val: String(r.salah), color: [220, 60, 60] },
+    { label: 'AKURASI', val: r.nilai+'%', color: [0, 180, 220] }
+  ];
+  const bw = 52, bh = 22, bx0 = (W - (bw*3 + 12)) / 2;
+  boxes.forEach((b, i) => {
+    const bx = bx0 + i*(bw+6);
+    doc.setFillColor(15, 22, 40);
+    doc.setDrawColor(30, 58, 95);
+    doc.setLineWidth(0.3);
+    doc.roundedRect(bx, y, bw, bh, 2, 2, 'FD');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(16);
+    doc.setTextColor(b.color[0], b.color[1], b.color[2]);
+    doc.text(b.val, bx+bw/2, y+12, { align: 'center' });
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7);
+    doc.setTextColor(100, 140, 170);
+    doc.text(b.label, bx+bw/2, y+19, { align: 'center' });
+  });
+
+  // Divider
+  y += bh + 14;
+  doc.setDrawColor(30, 58, 95);
+  doc.setLineWidth(0.3);
+  doc.line(12, y, W-12, y);
+
+  // Review table
+  y += 6;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.setTextColor(0, 180, 220);
+  doc.text('REKAP JAWABAN', 12, y);
+  y += 6;
+
+  // Table header
+  doc.setFillColor(15, 22, 40);
+  doc.setDrawColor(30, 58, 95);
+  doc.rect(12, y, W-24, 6, 'FD');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7);
+  doc.setTextColor(100, 140, 170);
+  doc.text('No', 14, y+4);
+  doc.text('Pertanyaan', 22, y+4);
+  doc.text('Jwb Anda', 128, y+4);
+  doc.text('Kunci', 152, y+4);
+  doc.text('Status', 170, y+4);
+  y += 6;
+
+  QUESTIONS.forEach((q, i) => {
+    if (y > 275) {
+      doc.addPage();
+      doc.setFillColor(10, 14, 26);
+      doc.rect(0, 0, W, H, 'F');
+      y = 14;
+    }
+    const isCorrect = answers[i] === q.ans;
+    const rowH = 7;
+    const bg = i % 2 === 0 ? [12, 18, 30] : [15, 22, 40];
+    doc.setFillColor(bg[0], bg[1], bg[2]);
+    doc.rect(12, y, W-24, rowH, 'F');
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(6.5);
+    doc.setTextColor(150, 170, 200);
+    doc.text(String(i+1), 15, y+4.5);
+
+    // Question text truncated
+    const qshort = q.q.length > 75 ? q.q.substring(0,75)+'...' : q.q;
+    doc.text(qshort, 22, y+4.5);
+
+    doc.text(answers[i] !== null ? letters[answers[i]] : '–', 133, y+4.5);
+    doc.text(letters[q.ans], 155, y+4.5);
+
+    if (isCorrect) {
+      doc.setTextColor(0, 200, 100);
+      doc.text('BENAR', 170, y+4.5);
+    } else {
+      doc.setTextColor(220, 60, 60);
+      doc.text('SALAH', 170, y+4.5);
+    }
+    y += rowH;
+  });
+
+  // Footer
+  if (y > 260) { doc.addPage(); doc.setFillColor(10, 14, 26); doc.rect(0, 0, W, H, 'F'); y = 14; }
+  y += 10;
+  doc.setDrawColor(30, 58, 95);
+  doc.setLineWidth(0.3);
+  doc.line(12, y, W-12, y);
+  y += 6;
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(7.5);
+  doc.setTextColor(70, 100, 140);
+  doc.text('Dokumen ini digenerate otomatis oleh sistem kuis Mekanika Teknik – Universitas Bina Sarana Informatika', W/2, y, { align: 'center' });
+
+  doc.save(`Hasil_Kuis_MekTeknik_P4_${s.nim}_${s.nama.replace(/ /g,'_')}.pdf`);
+}
+</script>
+</body>
+</html>
